@@ -238,9 +238,9 @@ include <a for="MIME type">parameters</a>. [[!HTTP-SEMANTICS]]
 <p class=note>A <a>valid MIME type string</a> is supposed to be used for conformance checkers only.
 
 <div class=example id=example-valid-mime-type-string>
- <p>"<code>text/html</code>" is a <a>valid MIME type string</a>.
+ <p>"<code>text/html</code>" is a <a>valid MIME type string</a>, as is "<code>text/html;</code>".
 
- <p>"<code>text/html;</code>" is not a <a>valid MIME type string</a>, though
+ <p>"<code>text/html;charset</code>" is not a <a>valid MIME type string</a>, though
  <a>parse a MIME type</a> returns a <a>MIME type record</a> for it identical to if the input had
  been "<code>text/html</code>".
 </div>
