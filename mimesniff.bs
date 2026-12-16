@@ -455,9 +455,11 @@ these steps:
 <a for="MIME type">subtype</a> ends in "<code>+zip</code>" or whose <a for="MIME type">essence</a>
 is one of the following:
 
-<ul class="XXX brief">
- <li><code>application/zip</code>
-</ul>
+<div class=XXX>
+ <ul class=brief>
+  <li><code>application/zip</code>
+ </ul>
+</div>
 
 <p>An <dfn export>archive MIME type</dfn> is any <a>MIME type</a> whose
 <!--<span>type</span> is equal to "<code title>archive</code>" or-->
