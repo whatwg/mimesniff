@@ -187,7 +187,7 @@ confusion with the use of <i>media type</i> as described in <cite>Media Queries<
 
 <h3 id=mime-type-miscellaneous>MIME type miscellaneous</h3>
 
-<p>The <dfn export for="MIME type">essence</dfn> of a <a>MIME type</a> <var>mimeType</var> is
+<p>The <dfn export for="MIME type">essence</dfn> of <var>mimeType</var> (a <a>MIME type</a>) is
 <var>mimeType</var>'s <a for="MIME type">type</a>, followed by U+002F (/), followed by
 <var>mimeType</var>'s <a for="MIME type">subtype</a>.
 
@@ -198,8 +198,8 @@ capability to interpret a <a>resource</a> of that <a>MIME type</a> and present i
 <a href=https://github.com/w3c/preload/issues/113>w3c/preload #113</a>.
 
 <div algorithm>
-<p>To <dfn export>minimize a supported MIME type</dfn> given a <a>MIME type</a> <var>mimeType</var>,
-run these steps. They return an <a>ASCII string</a>.
+<p>To <dfn export>minimize a supported MIME type</dfn> given <var>mimeType</var> (a
+<a>MIME type</a>), run these steps. They return an <a>ASCII string</a>.
 
 <ol>
  <li><p>If <var>mimeType</var> is a <a>JavaScript MIME type</a>, then return
@@ -252,7 +252,7 @@ a <a>valid MIME type string</a> that does not contain U+003B (;).
 
 <h3 id=parsing-a-mime-type>Parsing a MIME type</h3>
 
-<p>To <dfn export>parse a MIME type</dfn>, given a string <var>input</var>, run these steps:
+<p>To <dfn export>parse a MIME type</dfn>, given <var>input</var> (a string):
 
 <ol>
  <li><p>Remove any leading and trailing <a>HTTP whitespace</a> from <var>input</var>.
@@ -368,8 +368,8 @@ a <a>valid MIME type string</a> that does not contain U+003B (;).
 
 <hr>
 
-<p>To <dfn export>parse a MIME type from bytes</dfn>, given a <a>byte sequence</a> <var>input</var>,
-run these steps:
+<p>To <dfn export>parse a MIME type from bytes</dfn>, given <var>input</var> (a
+<a>byte sequence</a>):
 
 <ol>
  <li><p>Let <var>string</var> be <var>input</var>, <a>isomorphic decoded</a>.
@@ -380,8 +380,7 @@ run these steps:
 
 <h3 id=serializing-a-mime-type>Serializing a MIME type</h3>
 
-<p>To <dfn export>serialize a MIME type</dfn>, given a <a>MIME type</a> <var>mimeType</var>, run
-these steps:
+<p>To <dfn export>serialize a MIME type</dfn>, given <var>mimeType</var> (a <a>MIME type</a>):
 
 <ol>
  <li><p>Let <var>serialization</var> be the concatenation of <var>mimeType</var>'s
@@ -418,8 +417,8 @@ these steps:
 
 <hr>
 
-<p>To <dfn export>serialize a MIME type to bytes</dfn>, given a <a>MIME type</a>
-<var>mimeType</var>, run these steps:
+<p>To <dfn export>serialize a MIME type to bytes</dfn>, given <var>mimeType</var> (a
+<a>MIME type</a>):
 
 <ol>
  <li><p>Let <var>stringSerialization</var> be the result of <a>serialize a MIME type</a> with
@@ -687,7 +686,7 @@ ends in "<code>+json</code>" or whose <a for="MIME type">essence</a> is
  <a lt="read the resource header">reading the resource header</a>.
 
 <p>
- To <dfn>read the resource header</dfn>, perform the following steps:
+ To <dfn>read the resource header</dfn>:
 
  <ol>
   <li>
@@ -747,9 +746,10 @@ ends in "<code>+json</code>" or whose <a for="MIME type">essence</a> is
  <a>byte</a> is not significant.
 
 <p>To determine whether a <a>byte sequence</a> matches a particular <a>byte pattern</a>, use the
-following <dfn>pattern matching algorithm</dfn>. It is given a <a>byte sequence</a>
-<var>input</var>, a <a>byte pattern</a> <var>pattern</var>, a <a>pattern mask</a> <var>mask</var>,
-and a <a for=/>set</a> of <a>bytes</a> to be ignored <var>ignored</var>, and returns true or false.
+following <dfn>pattern matching algorithm</dfn>. It is given <var>input</var> (a
+<a>byte sequence</a>), <var>pattern</var> (a <a>byte pattern</a>), <var>mask</var> (a
+<a>pattern mask</a>), and <var>ignored</var> (a <a for=/>set</a> of <a>bytes</a>), and returns true
+or false.
 
 <ol>
  <li><p>Assert: <var>pattern</var>'s <a for="byte sequence">length</a> is equal to
@@ -793,8 +793,8 @@ and a <a for=/>set</a> of <a>bytes</a> to be ignored <var>ignored</var>, and ret
 
 <h3 id=matching-an-image-type-pattern>Matching an image type pattern</h3>
 
-<p>To determine which <a>image MIME type</a> <a>byte pattern</a> a <a>byte sequence</a>
-<var>input</var> matches, if any, use the following
+<p>To determine which <a>image MIME type</a> <a>byte pattern</a> <var>input</var> (a
+<a>byte sequence</a>) matches, if any, use the following
 <dfn export>image type pattern matching algorithm</dfn>:
 
  <ol>
@@ -988,9 +988,9 @@ and a <a for=/>set</a> of <a>bytes</a> to be ignored <var>ignored</var>, and ret
 
 <h3 id=matching-an-audio-or-video-type-pattern>Matching an audio or video type pattern</h3>
 
-<p>To determine which <a>audio or video MIME type</a> <a>byte pattern</a> a <a>byte sequence</a>
-<var>input</var> matches, if any, use the following <dfn export>audio or video type pattern matching
-algorithm</dfn>:
+<p>To determine which <a>audio or video MIME type</a> <a>byte pattern</a> <var>input</var> (a
+<a>byte sequence</a>) matches, if any, use the following
+<dfn export>audio or video type pattern matching algorithm</dfn>:
 
  <ol>
   <li><p>Execute the following steps for each row <var>row</var> in the following table:
@@ -1161,12 +1161,12 @@ algorithm</dfn>:
 <h4 id=signature-for-mp4>Signature for MP4</h4>
 
 <p>
- To determine whether a <a>byte sequence</a> <dfn>matches the signature
- for MP4</dfn>, use the following steps:
+ To determine whether <var>input</var> (a <a>byte sequence</a>) <dfn>matches the signature
+ for MP4</dfn>:
 
  <ol>
   <li>
-   Let <var>sequence</var> be the <a>byte sequence</a> to be matched,
+   Let <var>sequence</var> be <var>input</var>,
    where <var>sequence</var>[<var>s</var>] is <a>byte</a> <var>s</var>
    in <var>sequence</var> and <var>sequence</var>[0] is the first
    <a>byte</a> in <var>sequence</var>.
@@ -1230,12 +1230,12 @@ algorithm</dfn>:
 <!-- https://www.webmproject.org/docs/container/ -->
 
 <p>
- To determine whether a <a>byte sequence</a> <dfn>matches the signature
- for WebM</dfn>, use the following steps:
+ To determine whether <var>input</var> (a <a>byte sequence</a>) <dfn>matches the signature
+ for WebM</dfn>:
 
  <ol>
   <li>
-   Let <var>sequence</var> be the <a>byte sequence</a> to be matched,
+   Let <var>sequence</var> be <var>input</var>,
    where <var>sequence</var>[<var>s</var>] is <a>byte</a> <var>s</var>
    in <var>sequence</var> and <var>sequence</var>[0] is the first
    <a>byte</a> in <var>sequence</var>.
@@ -1282,9 +1282,8 @@ algorithm</dfn>:
   <li> Return false.
   </ol>
 
-To <dfn>parse a <code>vint</code></dfn> on a <a>byte sequence</a>
-<var>sequence</var> of size <var>length</var>, starting at index <var>iter</var>
-use the following steps:
+To <dfn>parse a <code>vint</code></dfn> on <var>sequence</var> (a <a>byte sequence</a>)
+of size <var>length</var>, starting at index <var>iter</var>:
 <ol>
  <li>Let <var>mask</var> be 128.
  <li>Let <var>max vint length</var> be 8.
@@ -1317,8 +1316,8 @@ use the following steps:
 </ol>
 
 <p>
-<dfn>Matching a padded sequence</dfn> <var>pattern</var> on a sequence
-<var>sequence</var> at starting at byte <var>offset</var> and ending at by
+<dfn>Matching a padded sequence</dfn> <var>pattern</var> on <var>sequence</var> (a sequence)
+at starting at byte <var>offset</var> and ending at by
 <var>end</var> means returning true if <var>sequence</var> has a length greater
 than <var>end</var>, and contains exactly, in the range [<var>offset</var>,
 <var>end</var>], the bytes in <var>pattern</var>, in the same order, eventually
@@ -1327,12 +1326,12 @@ preceded by bytes with a value of 0x00, false otherwise.
 
 <h4 id=signature-for-mp3-without-id3>Signature for MP3 without ID3</h4>
 
-To determine whether a <a>byte sequence</a> <dfn>matches the signature
-for MP3 without ID3</dfn>, use the following steps:
+To determine whether <var>input</var> (a <a>byte sequence</a>) <dfn>matches the signature
+for MP3 without ID3</dfn>:
 
 <ol>
   <li>
-  Let <var>sequence</var> be the <a>byte sequence</a> to be matched,
+  Let <var>sequence</var> be <var>input</var>,
   where <var>sequence</var>[<var>s</var>] is <a>byte</a> <var>s</var> in
   <var>sequence</var> and <var>sequence</var>[0] is the first <a>byte</a>
   in <var>sequence</var>.
@@ -1351,9 +1350,8 @@ for MP3 without ID3</dfn>, use the following steps:
   header</a> operation is false, return false, else, return true.
 </ol>
 
-To <dfn>match an mp3 header</dfn>, using a <a>byte sequence</a>
-<var>sequence</var> of length <var>length</var> at offset <var>s</var>
-execute these steps:
+To <dfn>match an mp3 header</dfn>, given <var>sequence</var> (a <a>byte sequence</a>)
+of length <var>length</var> at offset <var>s</var>:
 <ol>
   <li>If <var>length</var> is less than 4, return false.
   <li>If <var>sequence</var>[<var>s</var>] is not equal to 0xff and
@@ -1375,7 +1373,7 @@ execute these steps:
   <li>Return true.
 </ol>
 
-To <dfn>compute an mp3 frame size</dfn>, execute these steps:
+To <dfn>compute an mp3 frame size</dfn>:
 <ol>
   <li>If <var>version</var> is 1, let <var>scale</var> be 72, else, let
   <var>scale</var> be 144.
@@ -1385,7 +1383,7 @@ To <dfn>compute an mp3 frame size</dfn>, execute these steps:
   <li>Return <var>size</var>.
 </ol>
 
-To <dfn>parse an mp3 frame</dfn>, execute these steps:
+To <dfn>parse an mp3 frame</dfn>:
 <ol>
  <li>Let <var>version</var> be <var>sequence</var>[<var>s</var> + 1] &amp; 0x18 >> 3.
  <li>Let <var>bitrate-index</var> be sequence[s + 2] &amp; 0xf0 >> 4.
@@ -1541,8 +1539,9 @@ To <dfn>parse an mp3 frame</dfn>, execute these steps:
 
 <h3 id=matching-a-font-type-pattern>Matching a font type pattern</h3>
 
-<p>To determine which <a>font MIME type</a> <a>byte pattern</a> a <a>byte sequence</a>
-<var>input</var> matches, if any, use the following <dfn>font type pattern matching algorithm</dfn>:
+<p>To determine which <a>font MIME type</a> <a>byte pattern</a> <var>input</var> (a
+<a>byte sequence</a>) matches, if any, use the following
+<dfn>font type pattern matching algorithm</dfn>:
 
  <ol>
   <li><p>Execute the following steps for each row <var>row</var> in the following table:
@@ -1703,8 +1702,8 @@ To <dfn>parse an mp3 frame</dfn>, execute these steps:
 
 <h3 id=matching-an-archive-type-pattern>Matching an archive type pattern</h3>
 
-<p>To determine which <a>archive MIME type</a> <a>byte pattern</a> a <a>byte sequence</a>
-<var>input</var> matches, if any, use the following <dfn>archive type pattern matching
+<p>To determine which <a>archive MIME type</a> <a>byte pattern</a> <var>input</var> (a
+<a>byte sequence</a>) matches, if any, use the following <dfn>archive type pattern matching
 algorithm</dfn>:
 
  <ol>
@@ -1882,8 +1881,8 @@ algorithm</dfn>:
  when calling the <a>rules for identifying an unknown MIME type</a>,
  the <a>sniff-scriptable flag</a> must default to unset.
 
-<p>To determine the <a>computed MIME type</a> of a <a>resource</a> <var>resource</var> with an
-unknown <a>MIME type</a>, execute the following <dfn>rules for identifying an unknown MIME
+<p>To determine the <a>computed MIME type</a> of <var>resource</var> (a <a>resource</a> with an
+unknown <a>MIME type</a>), execute the following <dfn>rules for identifying an unknown MIME
 type</dfn>:
 
  <ol>
