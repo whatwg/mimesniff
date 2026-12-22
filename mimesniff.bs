@@ -701,7 +701,8 @@ ends in "<code>+json</code>" or whose <a for="MIME type">essence</a> is
 
     <li>
      the number of <a>bytes</a> in <var>buffer</var> is
-     greater than or equal to 1445.
+     greater than or equal to 8193, if the <a>resource</a> is sniffed using the <a>rules for
+     sniffing audio and video specifically</a>, or 1445 otherwise.
 
     <li>
      a reasonable amount of time has elapsed, as determined by the user
@@ -709,12 +710,13 @@ ends in "<code>+json</code>" or whose <a for="MIME type">essence</a> is
    </ul>
 
    <p class=note>
-    If the number of <a>bytes</a> in <var>buffer</var> is
-    greater than or equal to 1445, the <a>MIME type sniffing
-    algorithm</a> will be deterministic for the majority of cases.
+    If the number of <a>bytes</a> in <var>buffer</var> reaches that limit, the <a>MIME type
+    sniffing algorithm</a> will be deterministic for the majority of cases. Most signatures need
+    at most 1445 <a>bytes</a>, but <a lt="matches the signature for AAC in ADTS">AAC in ADTS</a>
+    can need up to 8193.
 
     However, certain factors (such as a slow connection) may prevent the
-    user agent from reading 1445 <a>bytes</a> in a
+    user agent from reading that many <a>bytes</a> in a
     reasonable amount of time.
 
    <li>
@@ -1621,8 +1623,7 @@ for AAC in ADTS</dfn>:
  <var>frameLength</var>; otherwise false.
 </ol>
 
-<p class=note>Large frames can make this need more than 1445 bytes. See
-<a href=https://github.com/whatwg/mimesniff/issues/218>issue #218</a>.
+<p class=note>The frame length is a 13-bit field, so this needs at most 8193 bytes.
 
 <p>A <a>byte sequence</a> <var>sequence</var> <dfn>starts with an ADTS sync word</dfn> at offset
 <var>offset</var> if <var>sequence</var>[<var>offset</var>] is 0xFF and
