@@ -1263,7 +1263,7 @@ or false.
     <var>sequence</var>[<var>iter</var> + 1] are equal to 0x42 0x82,
     <ol>
       <li> Increment <var>iter</var> by 2.
-      <li> If <var>iter</var> is greater or equal than <var>length</var>, abort
+      <li> If <var>iter</var> is greater than or equal to <var>length</var>, abort
       these steps.
       <li> Let <var>number size</var> be the result
       of <a href=#parse-a-vint>parsing a <code>vint</code></a> starting at <var>sequence</var>[<var>iter</var>].
@@ -1308,7 +1308,7 @@ of size <var>length</var>, starting at index <var>iter</var>:
    <li>Let <var>parsed number</var> be <var>parsed number</var> |
    <var>sequence</var>[<var>index</var>].
    <li>Increment <var>index</var> by one.
-   <li>If <var>index</var> is greater or equal than <var>length</var>, abort these steps.
+   <li>If <var>index</var> is greater than or equal to <var>length</var>, abort these steps.
    <li>Decrement <var>bytes remaining</var> by one.
   </ol>
  <li>Return <var>parsed number</var> and <var>number size</var>
