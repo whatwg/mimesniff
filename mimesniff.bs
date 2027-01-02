@@ -1302,7 +1302,7 @@ of size <var>length</var>, starting at index <var>iter</var>:
  <li>Increment <var>index</var> by one.
  <li>Let <var>bytes remaining</var> be the value of <var>number size</var> - 1.
  <li>
-  While <var>bytes remaining</var> is not zero, execute there steps:
+  While <var>bytes remaining</var> is not zero, execute these steps:
   <ol>
    <li>Let <var>parsed number</var> be <var>parsed number</var> &lt;&lt; 8.
    <li>Let <var>parsed number</var> be <var>parsed number</var> |
@@ -1316,7 +1316,7 @@ of size <var>length</var>, starting at index <var>iter</var>:
 
 <p>
 <dfn>Matching a padded sequence</dfn> <var>pattern</var> on <var>sequence</var> (a sequence)
-at starting at byte <var>offset</var> and ending at by
+starting at byte <var>offset</var> and ending at byte
 <var>end</var> means returning true if <var>sequence</var> has a length greater
 than <var>end</var>, and contains exactly, in the range [<var>offset</var>,
 <var>end</var>], the bytes in <var>pattern</var>, in the same order, eventually
